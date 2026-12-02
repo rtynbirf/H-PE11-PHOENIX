@@ -1,0 +1,21 @@
+name: страж пломб (раз/сутки)
+# Волна 10 тикета 0026 (TH-HZ-02) · М-35: автомат-страж пломб.
+# Раз в сутки: ворклог бит-в-бит == последняя пломба SEALS.jsonl; расхождение → issue P0.
+# Лечение — немедленная пломба (scripts/seal_worklog.py). Страж не отключается (ст.5 Закона).
+on:
+  schedule:
+    - cron: "12 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  seal-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # канон М-28 (SHA-пин дома)
+      - name: сверка ворклога с последней пломбой (fail-closed)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 scripts/seal_guard.py
