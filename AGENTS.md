@@ -90,3 +90,8 @@ blob-ша текущего баннера); иначе тишина: 0 комм�
 звёзды 0→0), а не каждое касание. Данных API нет — молчать, не рисовать.
 ЖИВАЯ КАРТА — тот же sha-дедуп. Хелпер дедупа: zhivoe_litso_commit.py.
 Маркер блока: r21-ДЕДУП. REVE=РЕВО
+
+
+## Сквозная навигация инициатив аккаунта
+
+После обязательного локального порядка чтения сверяй [реестр инициатив аккаунта](https://github.com/rtynbirf/rtynbirf/blob/docs/initiative-continuity/INITIATIVES.md) (PR [rtynbirf#17](https://github.com/rtynbirf/rtynbirf/pull/17)), [матрицу ролей](https://github.com/rtynbirf/polimat-hub/blob/main/REPOSITORY-ROLE-MATRIX-2026-12-05.md) и [index/projects.json](https://github.com/rtynbirf/index/blob/main/projects.json). Локальные правила и полномочия этого репозитория сохраняются; упоминание репозитория в инициативе не расширяет мандат. Для INIT-S-001 журнал H-PE11-PHOENIX — связанная орбита handoff, не исполнитель всех задач СИНГУЛЯР.
