@@ -3542,3 +3542,10 @@ Stage Summary:
 - Изменён только агентский вход и append-only журнал.
 - CI и checks после открытия PR требуют отдельной проверки на точном HEAD.
 - Следующий шаг: review PR, проверить локальный CI и после слияния заменить ссылку на review-ветку root registry на main.
+
+
+Task ID: 22 — ADDENDUM
+- PR #14 merged by squash: https://github.com/rtynbirf/H-PE11-PHOENIX/pull/14
+- Merge commit: b8d0f94f31b44f87257966a13bfdef5d5fd3ee00
+- Verified immediately before merge on head 273d61493dc5aad5189764642944a63afda9fde0: protocol-verify, летопись-страж, CodeQL = SUCCESS.
+- Status: local agent entrypoint and handoff record are now on main. The initiative registry itself remains in root PR #17 and is not yet merged; pointer currently targets its review branch.
