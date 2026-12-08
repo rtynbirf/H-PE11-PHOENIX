@@ -6,7 +6,7 @@ name: cra-sla
 
 on:
   schedule:
-    - cron: "45 5 * * *" * * 2" # вторник 06:00 UTC
+    - cron: "45 5 * * 2"   # вторник 06:00 UTC
   workflow_dispatch:
 
 permissions:
