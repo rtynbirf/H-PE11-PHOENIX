@@ -3549,3 +3549,25 @@ Task ID: 22 — ADDENDUM
 - Merge commit: b8d0f94f31b44f87257966a13bfdef5d5fd3ee00
 - Verified immediately before merge on head 273d61493dc5aad5189764642944a63afda9fde0: protocol-verify, летопись-страж, CodeQL = SUCCESS.
 - Status: local agent entrypoint and handoff record are now on main. The initiative registry itself remains in root PR #17 and is not yet merged; pointer currently targets its review branch.
+
+
+---
+
+## INIT-CONV-001 · 2026-12-18 · Разговорная генеалогия — первичный handoff
+
+**Мандат владельца (OBSERVED):** «ТЫ ЗАВЕДИ НА РЕПО УГОЛОК ЧТОБ НАШ РАЗГОВОР ПАРАЛЕЛЬНО ФИКСИРОВАЛСЯ СО ВСЕМИ НАШИМИ ПОСЛЕДОВАТЕЛЬНОСТЯМИ, ЧТОБ МЫ ПОНИМАЛИ, ЧТО ОТКУДА ПОШЛО И НАЧАЛОСЬ». Уточнение владельца подтвердило, что это уже прямое разрешение действовать.
+
+**Каноническая орбита:** rtynbirf/nemoy-svidetel — существующий орган append-only genealogy. Обнаружен существующий UACE-PML как экспортёр диалогов; автоматический мост ещё не реализован.
+
+**Сделано (OBSERVED, review-ветви):**
+- nemoy-svidetel: feat/conversation-provenance-20261218 — добавлены conversation-ledger/README.md, SCHEMA.json, EVENTS.jsonl, SEQUENCES.md, IMPORT_PROTOCOL.md; обновлён docs/INDEX.md.
+- В seed внесены 4 видимых события текущей беседы 2026-12-18. Начальный anchor 56e8f0133711; заявленный tail hash e0f37fa05994. Полнота прежних разговоров не заявляется.
+- rtynbirf: feat/init-conv-001-provenance-20261218 — добавлена запись INIT-CONV-001 в INITIATIVES.md.
+
+**Не сделано / UNKNOWN:**
+- PR не открыт и изменения не слиты.
+- Hash-chain ещё требует независимой проверки по байтам из GitHub read-back; JSON Schema validation и негативные тесты ещё не запускались.
+- Автоматический импорт/синхронизация ChatGPT ↔ UACE-PML ↔ Nemoy не реализованы и не должны называться работающими.
+- Исторический backfill прежних диалогов не выполнен.
+
+**Следующий шаг:** открыть PR для двух review-ветвей, проверить diff и хеш-цепочку; затем добавить воспроизводимый importer с fixture из реального UACE-PML экспорта и тестами на изменение, удаление и перестановку событий.
