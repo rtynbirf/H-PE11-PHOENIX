@@ -3549,3 +3549,34 @@ Task ID: 22 — ADDENDUM
 - Merge commit: b8d0f94f31b44f87257966a13bfdef5d5fd3ee00
 - Verified immediately before merge on head 273d61493dc5aad5189764642944a63afda9fde0: protocol-verify, летопись-страж, CodeQL = SUCCESS.
 - Status: local agent entrypoint and handoff record are now on main. The initiative registry itself remains in root PR #17 and is not yet merged; pointer currently targets its review branch.
+
+
+---
+
+## INIT-CONV-001 · 2026-12-18 · Разговорная генеалогия — первичный handoff
+
+**Мандат владельца (OBSERVED):** «ТЫ ЗАВЕДИ НА РЕПО УГОЛОК ЧТОБ НАШ РАЗГОВОР ПАРАЛЕЛЬНО ФИКСИРОВАЛСЯ СО ВСЕМИ НАШИМИ ПОСЛЕДОВАТЕЛЬНОСТЯМИ, ЧТОБ МЫ ПОНИМАЛИ, ЧТО ОТКУДА ПОШЛО И НАЧАЛОСЬ». Уточнение владельца подтвердило, что это уже прямое разрешение действовать.
+
+**Каноническая орбита:** rtynbirf/nemoy-svidetel — существующий орган append-only genealogy. Обнаружен существующий UACE-PML как экспортёр диалогов; автоматический мост ещё не реализован.
+
+**Сделано (OBSERVED, review-ветви):**
+- nemoy-svidetel: feat/conversation-provenance-20261218 — добавлены conversation-ledger/README.md, SCHEMA.json, EVENTS.jsonl, SEQUENCES.md, IMPORT_PROTOCOL.md; обновлён docs/INDEX.md.
+- В seed внесены 4 видимых события текущей беседы 2026-12-18. Начальный anchor 56e8f0133711; заявленный tail hash e0f37fa05994. Полнота прежних разговоров не заявляется.
+- rtynbirf: feat/init-conv-001-provenance-20261218 — добавлена запись INIT-CONV-001 в INITIATIVES.md.
+
+**Не сделано / UNKNOWN:**
+- PR не открыт и изменения не слиты.
+- Hash-chain ещё требует независимой проверки по байтам из GitHub read-back; JSON Schema validation и негативные тесты ещё не запускались.
+- Автоматический импорт/синхронизация ChatGPT ↔ UACE-PML ↔ Nemoy не реализованы и не должны называться работающими.
+- Исторический backfill прежних диалогов не выполнен.
+
+**Следующий шаг:** открыть PR для двух review-ветвей, проверить diff и хеш-цепочку; затем добавить воспроизводимый importer с fixture из реального UACE-PML экспорта и тестами на изменение, удаление и перестановку событий.
+
+
+## INIT-CONV-001 · ADDENDUM · 2026-12-18 · PR и CI-срез
+
+- NEMOY PR #14 открыт и переведён из draft в ready-for-review: https://github.com/rtynbirf/nemoy-svidetel/pull/14. Head SHA: 87be629f90795e6b3d0d9c55c57a23e5ed0b306b. GitHub сообщает mergeable=true; PR workflow runs не обнаружены. Это не означает, что тесты прошли.
+- Root registry PR #22 открыт и ready-for-review: https://github.com/rtynbirf/rtynbirf/pull/22. Head SHA: ef19c0a9764c64b7abe5a188ad01e107f14a0c4d. На срезе protocol-verify и CodeQL выполнялись; летопись-страж и zizmor завершились SUCCESS (run IDs 50346951015, 50346949641, 50346952324, 50346950094 соответственно).
+- H-PE11-PHOENIX PR #22 открыт и ready-for-review: https://github.com/rtynbirf/H-PE11-PHOENIX/pull/22. Head SHA: 37bf56110f093ada6cf1dcfdb38f46a5be553830. protocol-verify и летопись-страж SUCCESS; CodeQL был IN_PROGRESS (run IDs 50346966159, 50346966530, 50346965403).
+- Повторная сверка сырых строк EVENTS.jsonl подтвердила записанные prev_hash links; вычисленный tail hash — e0f37fa05994. Это проверка цепочки текущего seed, не проверка полноты диалога.
+- Все три PR остаются открытыми; ничего не слито. Следующий шаг — дождаться завершения CI там, где он есть, добавить исполняемый verifier/негативные тесты и только затем рассматривать merge по штатным правилам.
