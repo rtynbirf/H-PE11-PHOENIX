@@ -3593,3 +3593,30 @@ Stage Summary:
 - Direct active orbit restored in the canonical account registry; account agent entrypoint now exposes INIT-GEN-001; machine SSOT ref points to the exact observed main HEAD.
 - Status: ACTIVE / mandate established. Product completion remains in progress; EP003 G4 is the next execution target.
 
+
+
+---
+
+Task ID: 25
+Agent: ChatGPT / Полимат · INT / производственный руководитель
+Task: Реализовать следующий исполняемый слой GENESIS: единый Intent → DAG → Worker → Artifact → Verify контур с durable resume (2026-12-20).
+
+Work Log:
+- Проверены локальные правила \`genesis-v05/AGENTS.md\`, общий INIT-GEN-001, account execution protocol и активные PR #237–#241. Установлено, что v0.6 (#237) уже содержит адаптивный process catalog, DAG planner, parallel capability-bound workers, retries, cache и recovery-replan; #239 — отдельный durable DAG эксперимент; #238/#241 — конкурирующие intent runtime MVP. Вместо ещё одного executor продолжена существующая v0.6 линия.
+- Создана интеграционная ветка \`integration/durable-runtime-v06\` и PR [genesis-v05#242](https://github.com/rtynbirf/genesis-v05/pull/242), затем переведён в Ready for review. PR #237 закрыт как superseded; его код полностью перенесён в интеграционную линию. #238/#239/#241 оставлены открытыми как отдельные эксперименты/источники дальнейшей интеграции.
+- \`planner_v06.py\`: добавлен строгий \`IntentSpec\` и \`DAGPlanner.plan_intent()\` — компиляция objective, required outputs, бюджета, parallelism, initial artifacts, excluded processes, acceptance criteria, preferences и approval requirements в существующий DAG. Неизвестные/неподдержанные hard constraints и некорректные типы отвергаются.
+- \`runtime_v06.py\`: добавлена проверка artifact acceptance criteria до публикации; требуемые human approval evidence блокируют запуск при отсутствии. ArtifactRegistry сохраняет content-addressed artifacts, latest pointers и fingerprint cache атомарным JSON snapshot; при загрузке проверяет content hash, identity, provenance hash, lineage и ссылки. ExecutionEngine пишет append-only JSONL lifecycle journal с flush/fsync. Новый engine после рестарта повторно использует подтверждённые outputs без повторного вызова worker.
+- Добавлены регрессии: malformed intent, capability gap, approval gate, acceptance PASS/FAIL, restart/resume, tamper content/provenance. \`test_runtime_v06.py\`: 14/14 PASS; \`test_planner_v06.py\`: 11/11 PASS; v0.5: 31/31; operation-space: 5/5.
+- CI на точном HEAD \`b5e55bce117768daab60f09021f7b549c8381c9c\`: \`genesis-v05-watch\` run \`50676620444\` SUCCESS; \`А ПОЧЕМУ? — agent PR gate\` run \`50676623992\` SUCCESS. PR #242 mergeable=true, ready-for-review, not merged.
+
+Evidence:
+- PR: https://github.com/rtynbirf/genesis-v05/pull/242
+- HEAD: \`b5e55bce117768daab60f09021f7b549c8381c9c\`
+- CI runs: \`50676620444\`, \`50676623992\`
+- Changed runtime: \`planner_v06.py\`, \`runtime_v06.py\`, \`test_planner_v06.py\`, \`test_runtime_v06.py\`, \`TODO.md\`, \`WORK_REPORT.md\`.
+- No edits to \`engine_v0_2.py\`, production pipeline state, episode assets, or human sign-offs.
+
+Stage Summary:
+- PASS: structured intent now compiles into the existing adaptive DAG; artifacts are locally durable and verified; restart/resume is tested; output acceptance and human approval gates are executable; CI green on exact final HEAD.
+- NOT COMPLETE: distributed/multi-host queue leases and locks, binary media storage, real TTS/T2I/video provider adapters, independent media QA, release adapters, and an end-to-end rendered animation are not yet implemented. Current workers remain registered reference/test capabilities.
+- Next action: continue on PR #242 after review/merge through branch protection; then integrate provider-backed media workers and binary artifact storage into the same runtime, followed by independent media QA. Keep EP003 G4 as the next product gate; do not generate or publish episode assets under the current pause/sign-off boundaries.
