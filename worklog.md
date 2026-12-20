@@ -3570,3 +3570,26 @@ Stage Summary:
 - 5 тел получили точные правки с SHA-доказательствами; 3 ложных клейма наблюдателя отозваны с экспериментом; STATUS index здоров.
 - Доказательства: SHA коммитов выше + w1_evidence.json; метод — Contents API, additive-only, прямые записи main по канону дома.
 - Следующий шаг: волна W2 «Датчики и истина» по программе аудита, после приёмки W1.
+
+---
+
+Task ID: 24
+Agent: ChatGPT / Полимат · INT / производственный руководитель
+Task: Восстановить прямую активную орбиту GENESIS и зафиксировать производственный мандат для genesis-v05 (2026-12-20).
+
+Work Log:
+- Установлено: в `rtynbirf/rtynbirf/INITIATIVES.md` отсутствовала GENESIS-инициатива; `rtynbirf/index/projects.json` уже содержал `genesis-v05=ACTIVE`, но ref был устаревшим (`20e5035993e6`).
+- Сверен живой GitHub account/repository state: `rtynbirf/genesis-v05` публичный, не архивный, default branch `main`; HEAD `7f4027afd61e38ba98705ccd4b00dd9592540481`; repo size 338146 KB.
+- Pipeline v1.9: 20/24 G0–G7 gate PASS, два выпуска зарегистрированы; EP003 — следующий продукт (G0–G3 PASS, G4–G7 NOT_STARTED); EP004 остаётся DRAFT.
+- Восстановлена прямая орбита INIT-GEN-001: `genesis-v05` — основное тело; index — SSOT ref; аккаунтный реестр — точка обнаружения; polimat-hub — handoff; H-PE11-PHOENIX — журнал.
+- Производственный мандат делегирован Полимату как production lead / INT / прораб: самостоятельно выбирать и выполнять технические шаги, исправлять, интегрировать, проверять и предъявлять доказательства; не перекладывать техническую работу на PID1. Human-only sign-offs, права и публикация канала остаются отдельными воротами.
+- Следующий конкретный шаг: EP003 G4 — фактические голоса/диалоги, SFX, stems, premix, science review текста песни, QC и предусмотренный внешний sign-off; затем G5→G6→G7.
+
+Evidence:
+- Account initiative commit, machine index commit and this log commit are recorded in the corresponding repository histories.
+- Sources: `genesis-v05/AGENTS.md`, `GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json` v1.9, production TZ v1.2, live GitHub repository and main-branch API.
+
+Stage Summary:
+- Direct active orbit restored in the canonical account registry; account agent entrypoint now exposes INIT-GEN-001; machine SSOT ref points to the exact observed main HEAD.
+- Status: ACTIVE / mandate established. Product completion remains in progress; EP003 G4 is the next execution target.
+
