@@ -3620,3 +3620,33 @@ Stage Summary:
 - PASS: structured intent now compiles into the existing adaptive DAG; artifacts are locally durable and verified; restart/resume is tested; output acceptance and human approval gates are executable; CI green on exact final HEAD.
 - NOT COMPLETE: distributed/multi-host queue leases and locks, binary media storage, real TTS/T2I/video provider adapters, independent media QA, release adapters, and an end-to-end rendered animation are not yet implemented. Current workers remain registered reference/test capabilities.
 - Next action: continue on PR #242 after review/merge through branch protection; then integrate provider-backed media workers and binary artifact storage into the same runtime, followed by independent media QA. Keep EP003 G4 as the next product gate; do not generate or publish episode assets under the current pause/sign-off boundaries.
+
+
+---
+
+Task ID: 26
+Agent: ChatGPT / Полимат · INT / производственный руководитель
+Task: Повторный аудит GENESIS Engine, production boundary и GitHub repository hygiene; append-only evidence update (2026-12-23).
+
+Work Log:
+- Прочитаны локальные инструкции GENESIS, аккаунтный INITIATIVES.md, REPOSITORY_LAW.md и AGENT_EXECUTION_PROTOCOL.md; подтверждена активная орбита INIT-GEN-001 с основной ролью genesis-v05.
+- Аудитный baseline genesis-v05 main: `bec4039c83e6db54bf4708cfebc3404a9313abeb`. Полное recursive tree не truncated: 1,081 entries (1,013 blobs + 68 trees); 211 Python-файлов; 102 имени соответствуют тестовым соглашениям (не coverage); 11 workflows; 17 tracked media файлов >5 MiB.
+- На точном baseline SHA наблюдались SUCCESS: genesis-v05-watch run `51370414377`, pentad run `51370414455`. PR #242 уже MERGED commit `2e929a9461debf585ece0b73f21826cf81145c21` — прежняя запись INIT-GEN-001 о его открытом статусе устарела.
+- Подтверждён разрыв registry contract: GEN-PROD-070 module/test существуют, но числовая часть ALGORITHM_REGISTRY.json заканчивается на 069; production-cycle-212.yml проверяет 001..069 и указатель 069→070, не проверяя запись 070. Вывод STATIC; отдельный запуск workflow на baseline не заявляется.
+- В GENESIS создан audit PR [#283](https://github.com/rtynbirf/genesis-v05/pull/283), ветка `audit/repository-capability-and-github-hygiene-2026-12-23`, latest recorded head `db7ac812592de67a445883bd20cce054b36276f4`. Изменения только `WORK_REPORT.md` (+177) и `STATE.md` (+49), append-only; main, production assets/content, pipeline gate statuses, human sign-offs, releases, engine_v0_2.py, Witness и .github/** не менялись.
+- PR selftest run `51393281087` SUCCESS на предшествующем head `4319c53e940655091bd851b571431a3295e1d7b9`; selftest steps pass, отдельный agent-pr-gate SKIPPED, так как PR draft. На более позднем head `db7ac812592de67a445883bd20cce054b36276f4` run не наблюдался; полный PR acceptance не подтверждён.
+- В аккаунтном реестре создан append-only correction PR [rtynbirf#40](https://github.com/rtynbirf/rtynbirf/pull/40): корректирует статус #242 и фиксирует аудит #283, не переписывая историческую запись. PR #40 draft/open.
+- Текущий production freeze соблюдён: все продукты BLOCKED, release authorization SUSPENDED; производственное исполнение и публикация не инициировались.
+
+Evidence:
+- GENESIS report: https://github.com/rtynbirf/genesis-v05/blob/audit/repository-capability-and-github-hygiene-2026-12-23/WORK_REPORT.md
+- GENESIS continuation state: https://github.com/rtynbirf/genesis-v05/blob/audit/repository-capability-and-github-hygiene-2026-12-23/STATE.md
+- GENESIS PR #283: https://github.com/rtynbirf/genesis-v05/pull/283
+- Account registry correction PR #40: https://github.com/rtynbirf/rtynbirf/pull/40
+- Main baseline and workflow runs: `bec4039c83e6db54bf4708cfebc3404a9313abeb`, `51370414377`, `51370414455`.
+- PR selftest: `51393281087` (head `4319c53e940655091bd851b571431a3295e1d7b9`).
+
+Stage Summary:
+- PASS: static inventory and bounded capability/GitHub hygiene audit recorded; exact-SHA CI evidence captured; stale PR #242 status correction proposed append-only; continuation state created.
+- NOT COMPLETE: full security/dependency/call-graph audit; behavioral review of all workflows; live branch-protection/ruleset settings; distributed runtime adversarial tests; complete creative-to-media runtime integration; full PR acceptance/review; account registry and journal PRs are not merged.
+- Next action: review/accept audit PR #283 and account correction PR #40 through normal protected process; separately propose authorized GEN-PROD-070 registry/workflow contract fix, respecting local restriction on .github/**; then continue distributed runtime and provider-backed media QA. Keep production pause and human-only gates intact.
