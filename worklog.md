@@ -3642,3 +3642,12 @@ Evidence:
 Next:
 - Wait for exact-HEAD CI, fix failures, and complete independent review.
 - Keep production frozen; after engineering acceptance, continue the existing INIT-GEN-001 path toward real media adapters, binary artifact storage, and independent media QA.
+
+
+## 2026-12-24 — GENESIS PR #287 exact-head addendum
+
+- Current PR head advanced to `4087fcad45ce75ea7567af1638ab7e404f78bd44` and is Ready for review, mergeable=true, not merged.
+- Further hardening added cascade invalidation of successful dependants when upstream artifact evidence is no longer valid, plus worker stdout/stderr suppression to avoid persisting secrets.
+- Regression count: 22 test methods.
+- Exact-head CI is queued: agent gate `51663651845`, production validation `51663651852`, recovery tests `51663651899`, source drift `51663651884`, AAPS read-only integration `51663651880`. No successful completion is claimed.
+- Production pause, G0–G7, episode assets, human sign-off and release authorization remain untouched.
