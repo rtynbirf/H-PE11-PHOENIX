@@ -3651,3 +3651,10 @@ Next:
 - Regression count: 22 test methods.
 - Exact-head CI is queued: agent gate `51663651845`, production validation `51663651852`, recovery tests `51663651899`, source drift `51663651884`, AAPS read-only integration `51663651880`. No successful completion is claimed.
 - Production pause, G0–G7, episode assets, human sign-off and release authorization remain untouched.
+
+
+## 2026-12-24 — GENESIS canonical baseline correction
+
+- Verified genesis-v05#242 is MERGED (2026-12-21T07:56:45Z), merge commit `2e929a9461debf585ece0b73f21826cf81145c21`; registry status OPEN was stale.
+- Current genesis-v05 main HEAD: `704d99883aa5b268333e055cbeca2eb4474a707b`; pipeline v1.9: PAUSED, operational freeze ACTIVE, 20/32 gates PASS (62.5%). EP001/002 historical G0–G7 PASS; EP003 G0–G3 PASS/G4–G7 NOT_STARTED; EP004 all NOT_STARTED.
+- No production execution or gate/authorization changes.
