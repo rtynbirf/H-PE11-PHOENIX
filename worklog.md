@@ -3620,3 +3620,25 @@ Stage Summary:
 - PASS: structured intent now compiles into the existing adaptive DAG; artifacts are locally durable and verified; restart/resume is tested; output acceptance and human approval gates are executable; CI green on exact final HEAD.
 - NOT COMPLETE: distributed/multi-host queue leases and locks, binary media storage, real TTS/T2I/video provider adapters, independent media QA, release adapters, and an end-to-end rendered animation are not yet implemented. Current workers remain registered reference/test capabilities.
 - Next action: continue on PR #242 after review/merge through branch protection; then integrate provider-backed media workers and binary artifact storage into the same runtime, followed by independent media QA. Keep EP003 G4 as the next product gate; do not generate or publish episode assets under the current pause/sign-off boundaries.
+
+## 2026-12-24 — GENESIS: fail-closed DAG recovery and artifact integrity
+
+Work Log:
+- Продолжена каноническая INIT-GEN-001 в `rtynbirf/genesis-v05`; не создавался отдельный runtime или производственный контур.
+- Проверен DAG recovery PR #286. В ходе аудита обнаружен пробел: persisted SUCCEEDED task считался успешным на resume без повторной сверки выходных артефактов. Изменённый/удалённый output мог пройти дальше по DAG как достоверный.
+- Добавлена fail-closed reconciliation: при resume повторно проверяются соответствие списка outputs плану, confinement пути в workspace, размер и SHA-256. При отсутствии/изменении/некорректной записи — UNKNOWN, dependants блокируются, автоматический повтор запрещён.
+- Добавлены два regression-теста (tampered artifact и missing artifact); общий файл содержит 20 test methods.
+- PR #286 закрыт как superseded из-за ветки `polymath/*`, где обязательный agent-pr-gate пропускался. Открыт replacement [genesis-v05#287](https://github.com/rtynbirf/genesis-v05/pull/287) на `agent/production-dag-recovery-verified-v01`.
+- Точный HEAD: `c162e581cc2035a39680d43c520d1647503fdad0`. CI runs: agent gate `51663401906`, production validation `51663401916`, recovery tests `51663401997`, AAPS source drift `51663401934`, AAPS read-only integration `51663401911`; все QUEUED на момент записи.
+- Сохранена общая production pause РШ-027. Никакие эпизоды, G0–G7, human approvals или release authorizations не изменялись; реальное производство не запускалось.
+
+Evidence:
+- PR: https://github.com/rtynbirf/genesis-v05/pull/287
+- HEAD: `c162e581cc2035a39680d43c520d1647503fdad0`
+- CI runs: `51663401906`, `51663401916`, `51663401997`, `51663401934`, `51663401911`
+- Canonical implementation: `GENESIS/production/apo-chemu/production_orchestrator.py`
+- Regression suite: `GENESIS/production/apo-chemu/tests/test_production_orchestrator.py`
+
+Next:
+- Wait for exact-HEAD CI, fix failures, and complete independent review.
+- Keep production frozen; after engineering acceptance, continue the existing INIT-GEN-001 path toward real media adapters, binary artifact storage, and independent media QA.
