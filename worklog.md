@@ -3620,3 +3620,15 @@ Stage Summary:
 - PASS: structured intent now compiles into the existing adaptive DAG; artifacts are locally durable and verified; restart/resume is tested; output acceptance and human approval gates are executable; CI green on exact final HEAD.
 - NOT COMPLETE: distributed/multi-host queue leases and locks, binary media storage, real TTS/T2I/video provider adapters, independent media QA, release adapters, and an end-to-end rendered animation are not yet implemented. Current workers remain registered reference/test capabilities.
 - Next action: continue on PR #242 after review/merge through branch protection; then integrate provider-backed media workers and binary artifact storage into the same runtime, followed by independent media QA. Keep EP003 G4 as the next product gate; do not generate or publish episode assets under the current pause/sign-off boundaries.
+
+
+### 2026-12-25 · GENESIS unified runtime spine
+
+- Canonical production repository `rtynbirf/genesis-v05` main at verification: `252373989ae9cdf4ca69592f14e48d91176ba9b5`. Current `PRODUCTION_PIPELINE.json`: `project_status=PAUSED`, operational freeze `ACTIVE`; resume conditions remain binding.
+- Single consolidated PR #291: https://github.com/rtynbirf/genesis-v05/pull/291. Branch `agent/genesis-r0-intent-spine-v11`, exact HEAD `3f6d5ce50452db1a4213dcf5bb56132de29a61ff`, ready for review, mergeable, not merged.
+- Exact-head full workflow `genesis-v05-watch` run `51736262116`: SUCCESS. Agent PR gate + selftest run `51736269781`: SUCCESS.
+- Integrated exact derivation identity, claim-generation fencing, targeted invalidation, Intent Envelope durable dispatch, adaptive one-call replanning, measured video VERIFY, independent witnesses, and fail-closed distributed replacement recovery.
+- Distributed suite: 27 test methods. Store Schema v3 adds the append-only/idempotent v2→v3 migration for `tasks.spawned_by`. Replacement preserves the failed task's acceptance rules and validates external seed inputs.
+- PR #289 and #290 are closed as superseded; their changes are consolidated into #291. No parallel runtime line is to be merged.
+- Independent review is still absent. Do not mark accepted or merge until independent review is recorded.
+- No production episode content, assets, G0–G7, human approvals, release authorization, or production execution changed. Production pause remains ACTIVE.
