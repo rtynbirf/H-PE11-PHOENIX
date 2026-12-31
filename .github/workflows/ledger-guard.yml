@@ -9,4 +9,4 @@ permissions:
 
 jobs:
   strazh:
-    uses: rtynbirf/assembly-protocol/.github/workflows/ledger-guard.yml@main
+    uses: rtynbirf/assembly-protocol/.github/workflows/ledger-guard.yml@8d282967a973d82984b9c8cf71b76d508d49eaa4
