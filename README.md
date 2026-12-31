@@ -92,7 +92,7 @@ WinPE 11 («БОМБА»), собранная без ADK/DISM: **wimlib 1.14.4 +
 Подробнее: [TOUCHPAD-POLICY.md](TOUCHPAD-POLICY.md)
 
 ## Дистрибутив (внешка)
-Бин: https://filebin.net/XXXXXXXXXx7z (v1.2 + v1.3, живёт до 2026-10-27)
+**Скачать PHOENIX-11 v1.3 сейчас нельзя:** прежняя внешняя раздача истекла 2026-10-27, а проверенный ISO/части v1.3 не опубликованы среди GitHub Release assets. Не используйте старый placeholder как ссылку. Восстановление проверяемой раздачи отслеживается в [issue #30](https://github.com/rtynbirf/H-PE11-PHOENIX/issues/30).
 
 ### PHOENIX v1.3 — склейка
 ```
